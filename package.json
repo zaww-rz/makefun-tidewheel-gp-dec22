@@ -1,0 +1,1 @@
+{"description":"TIDEWHEEL GP — drift to boost, cut the low-tide causeway: 12 seeded circuits x 8 karts x 6 comeback items","engines":{"node":">=22.18"},"license":"MIT","name":"makefun-tidewheel-gp-dec22","private":true,"scripts":{"dossier":"mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts","serve":"node serve.ts","test":"node test.mjs"},"type":"module","version":"1.0.0"}
