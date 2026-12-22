@@ -1,0 +1,23 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Logic and packaging tests
+        run: node test.mjs
+      - name: Build hand-in dossier
+        run: |
+          mkdir -p out
+          MAKEFUN_OUTPUT_DIR=out node main.ts
+          test -s out/dossier.json
+          test -s out/game/index.html
+          ls -la out/screenshots
