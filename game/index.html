@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDEWHEEL GP — drift to boost, cut the low-tide causeway</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%8E%3C/text%3E%3C/svg%3E">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #06222e;
+    overflow: hidden;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  }
+  #stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(1200px 600px at 50% 18%, #0d4258 0%, #06222e 62%, #03141c 100%);
+  }
+  #game {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+    background: #79c7e3;
+    cursor: pointer;
+    touch-action: none;
+  }
+  #fallback {
+    position: fixed;
+    inset: auto 12px 12px 12px;
+    color: #dff4fb;
+    font-size: 14px;
+    text-align: center;
+    pointer-events: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"
+    aria-label="TIDEWHEEL GP kart racer. Arrow keys or WASD drive, Shift drifts to charge a boost, E uses an item.">
+  </canvas>
+</div>
+<div id="fallback">TIDEWHEEL GP — drift to boost, cut the low-tide causeway · 12 circuits × 8 karts × 6 items</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
